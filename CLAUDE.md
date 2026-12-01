@@ -66,3 +66,6 @@ for small businesses and custom web systems. Projects to showcase:
 
 \- Never commit secrets or .env files.
 
+## Design
+Follow docs/design.md (sections, architecture, i18n, tasks). If something there looks wrong, tell me instead of changing it.
+
