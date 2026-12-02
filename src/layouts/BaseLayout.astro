@@ -1,0 +1,59 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { site } from '../data/site';
+import { languages, defaultLang } from '../i18n/ui';
+import { useTranslations, type Lang } from '../i18n/utils';
+// Estilos globales: se cargan en todas las páginas que usen este layout
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const title = t('meta.title');
+const description = t('meta.description');
+const canonicalUrl = getAbsoluteLocaleUrl(lang);
+
+// Object.keys devuelve string[]; el cast es seguro porque "languages" es nuestro
+const langs = Object.keys(languages) as Lang[];
+const otherLangs = langs.filter((l) => l !== lang);
+
+// Record obliga a definir el formato OG para cada idioma
+const ogLocales: Record<Lang, string> = { es: 'es_CO', en: 'en_US' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    {/* Evita contenido duplicado: cada idioma tiene su URL oficial */}
+    <link rel="canonical" href={canonicalUrl} />
+    {langs.map((l) => (
+      <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang)} />
+
+    {/* Open Graph: vista previa al compartir el link (imagen en T15) */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {otherLangs.map((l) => (
+      <meta property="og:locale:alternate" content={ogLocales[l]} />
+    ))}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
