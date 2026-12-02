@@ -77,6 +77,11 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* Evita una palabra sola en la última línea; navegadores viejos lo ignoran */
+p, li {
+  text-wrap: pretty;
+}
+
 /* Las imágenes nunca se salen de su contenedor en pantallas pequeñas */
 img, picture, svg {
   display: block;
