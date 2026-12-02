@@ -1,0 +1,108 @@
+/* Variables globales: un solo lugar para cambiar colores, espacios y tipografía */
+:root {
+  /* Colores (solo tema claro en v1) */
+  --color-bg: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-text: #1a1a1a;
+  --color-text-muted: #555555;
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  --color-accent-soft: #ccfbf1;
+  --color-accent-contrast: #ffffff;
+  --color-border: #d0d7de;
+
+  /* Tipografía: fuentes del sistema, no se descarga nada */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  /* rem + vw: crece con la pantalla sin ignorar el zoom del usuario */
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --leading-tight: 1.2;
+  --leading-normal: 1.6;
+
+  /* Espaciado: misma escala en todo el sitio */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Layout */
+  --content-max-width: 70rem;
+  --radius: 0.5rem;
+}
+
+/* El ancho incluye padding y borde: medidas predecibles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Cada navegador trae márgenes distintos: partimos de cero */
+body, h1, h2, h3, h4, p, figure, blockquote, ul, ol, dl, dd {
+  margin: 0;
+}
+
+html {
+  /* Solo tema claro: evita que el navegador oscurezca los controles */
+  color-scheme: light;
+  /* Evita que Safari en iPhone agrande el texto al girar el celular */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Desplazamiento suave solo si la persona no pidió reducir animaciones */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3, h4 {
+  line-height: var(--leading-tight);
+  /* Reparte el título en líneas parejas; navegadores viejos lo ignoran */
+  text-wrap: balance;
+}
+
+/* Las imágenes nunca se salen de su contenedor en pantallas pequeñas */
+img, picture, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Mantiene la proporción cuando max-width achica la imagen */
+img {
+  height: auto;
+}
+
+/* Los controles de formulario heredan la fuente en vez de usar la del sistema */
+button, input, textarea, select {
+  font: inherit;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Contorno visible solo al navegar con teclado, no al hacer clic */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
