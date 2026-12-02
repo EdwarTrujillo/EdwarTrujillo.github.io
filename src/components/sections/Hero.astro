@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 ---
 
 <section id="hero" aria-labelledby="hero-title">
-  <div class="hero-inner">
+  <div class="container hero-inner">
     {/* El nombre viene de site.ts para no repetirlo en cada idioma */}
     <p class="hero-greeting">{t('hero.greeting')} {site.name}</p>
     {/* Único h1 de la página: la oferta, no el nombre (lo que busca el cliente) */}
@@ -23,10 +23,9 @@ const t = useTranslations(lang);
 </section>
 
 <style>
+  /* Ancho y márgenes laterales vienen de .container (global.css) */
   .hero-inner {
-    max-width: var(--content-max-width);
-    margin-inline: auto;
-    padding: var(--space-2xl) var(--space-md);
+    padding-block: var(--space-2xl);
   }
 
   .hero-greeting {

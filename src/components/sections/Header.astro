@@ -24,7 +24,7 @@ const navItems: { id: string; key: UiKey }[] = [
 
 <a class="skip-link" href="#main">{t('nav.skip')}</a>
 <header class="site-header">
-  <div class="header-inner">
+  <div class="container header-inner">
     <a class="site-name" href={getRelativeLocaleUrl(lang)}>{site.name}</a>
     <nav class="site-nav" aria-label={t('nav.label')}>
       {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
@@ -65,11 +65,10 @@ const navItems: { id: string; key: UiKey }[] = [
     border-bottom: 1px solid var(--color-border);
   }
 
-  /* Mobile-first: nombre arriba, menú en su propia fila debajo */
+  /* Mobile-first: nombre arriba, menú en su propia fila debajo.
+     Ancho y márgenes laterales vienen de .container (global.css) */
   .header-inner {
-    max-width: var(--content-max-width);
-    margin-inline: auto;
-    padding: var(--space-md);
+    padding-block: var(--space-md);
     display: flex;
     flex-wrap: wrap;
     align-items: center;

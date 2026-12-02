@@ -111,3 +111,10 @@ a:hover {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* Contenedor compartido: mismo ancho y márgenes laterales en todas las secciones */
+.container {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}

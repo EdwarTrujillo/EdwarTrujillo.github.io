@@ -44,7 +44,7 @@ const services: Service[] = [
 ---
 
 <section id="services" aria-labelledby="services-title">
-  <div class="services-inner">
+  <div class="container services-inner">
     <h2 id="services-title" class="services-title">{t('services.title')}</h2>
     {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
     <ul class="services-list" role="list">
@@ -64,11 +64,10 @@ const services: Service[] = [
 </section>
 
 <style>
+  /* Ancho y lados vienen de .container. Arriba menos espacio:
+     el Hero ya deja aire abajo y se suman */
   .services-inner {
-    max-width: var(--content-max-width);
-    margin-inline: auto;
-    /* Arriba menos espacio: el Hero ya deja aire abajo y se suman */
-    padding: var(--space-xl) var(--space-md) var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-2xl);
   }
 
   .services-title {
