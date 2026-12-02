@@ -1,0 +1,26 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { languages } from '../../i18n/ui';
+import type { Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Enlaza a cada idioma distinto del actual (hoy solo uno, pero escala solo)
+const otherLangs = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+---
+
+{otherLangs.map((l) => (
+  <a class="language-link" href={getRelativeLocaleUrl(l)} lang={l} hreflang={l}>
+    {languages[l]}
+  </a>
+))}
+
+<style>
+  .language-link {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { site } from '../../data/site';
+import type { UiKey } from '../../i18n/ui';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import LanguagePicker from '../ui/LanguagePicker.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Cada enlace apunta al id de su sección; el texto sale del diccionario
+const navItems: { id: string; key: UiKey }[] = [
+  { id: 'services', key: 'nav.services' },
+  { id: 'process', key: 'nav.process' },
+  { id: 'projects', key: 'nav.projects' },
+  { id: 'about', key: 'nav.about' },
+  { id: 'contact', key: 'nav.contact' },
+];
+---
+
+<a class="skip-link" href="#main">{t('nav.skip')}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href={getRelativeLocaleUrl(lang)}>{site.name}</a>
+    <nav class="site-nav" aria-label={t('nav.label')}>
+      {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+      <ul class="nav-list" role="list">
+        {navItems.map((item) => (
+          <li><a href={`#${item.id}`}>{t(item.key)}</a></li>
+        ))}
+        <li><LanguagePicker lang={lang} /></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Fuera de pantalla hasta que recibe foco con Tab */
+  .skip-link {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    z-index: 10;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Evita que el hover global vuelva el texto oscuro sobre fondo oscuro */
+  .skip-link:hover {
+    color: var(--color-accent-contrast);
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Mobile-first: nombre arriba, menú en su propia fila debajo */
+  .header-inner {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  .site-name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+  }
+
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  /* Área de toque cómoda en celular (WCAG 2.5.8: mínimo 24px).
+     :global alcanza también el enlace del LanguagePicker (componente hijo) */
+  .nav-list :global(a) {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    text-decoration: none;
+  }
+
+  .nav-list :global(a:hover) {
+    text-decoration: underline;
+  }
+
+  /* Pantallas medianas en adelante: todo en una sola fila */
+  @media (min-width: 48rem) {
+    .site-nav {
+      flex-basis: auto;
+    }
+  }
+</style>

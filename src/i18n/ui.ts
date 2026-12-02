@@ -11,6 +11,7 @@ export const defaultLang = 'es';
 // Español es la fuente de verdad: sus claves definen el contrato
 const es = {
   'nav.label': 'Navegación principal',
+  'nav.skip': 'Saltar al contenido',
   'nav.services': 'Servicios',
   'nav.process': 'Cómo trabajo',
   'nav.projects': 'Proyectos',
@@ -27,6 +28,7 @@ export type UiKey = keyof typeof es;
 // Record obliga a que "en" tenga exactamente las mismas claves que "es"
 const en: Record<UiKey, string> = {
   'nav.label': 'Main navigation',
+  'nav.skip': 'Skip to content',
   'nav.services': 'Services',
   'nav.process': 'How I work',
   'nav.projects': 'Projects',

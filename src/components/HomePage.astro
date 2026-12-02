@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './sections/Header.astro';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    {/* Las secciones (Hero, Services, ...) se agregan aquí en T6–T14 */}
+  </main>
+</BaseLayout>
