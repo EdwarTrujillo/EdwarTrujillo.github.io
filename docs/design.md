@@ -92,12 +92,12 @@ docs/design.md
 | T10 | Projects section + `ProjectCard` | `feat: add projects section` |
 | T11 | Other 3 projects | `feat(content): add IoT, emotion detection and data science projects` |
 | T12 | About (photo + skills) | `feat: add about section` |
-| T13 | Contact | `feat: add contact section with WhatsApp and email` |
+| T13 | Contact + `Button` + WhatsApp CTA in Hero | `feat: add contact section with WhatsApp and email` |
 | T14 | Footer + 404 | `feat: add footer and bilingual 404 page` |
 | T15 | Favicon, Open Graph image, sitemap (justify `@astrojs/sitemap` first) | `feat(seo): add favicon, Open Graph image and sitemap` |
 | T16 | Lighthouse and accessibility review | `fix(a11y): ...` |
 | T17 | README | `docs: add README` |
-| T18 | GitHub Actions deploy workflow + create repo + first push | `ci: add GitHub Pages deploy workflow` |
+| T18 | GitHub Actions deploy workflow (repo already created and pushed) | `ci: add GitHub Pages deploy workflow` |
 
 ## 9. Content Edwar must provide
 - Before T9: screenshots per project, which repos are public, demo/video links, team permission to show the Cattle Management System.
