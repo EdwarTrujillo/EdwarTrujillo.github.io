@@ -1,0 +1,65 @@
+---
+import { site } from '../../data/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    {/* El nombre viene de site.ts para no repetirlo en cada idioma */}
+    <p class="hero-greeting">{t('hero.greeting')} {site.name}</p>
+    {/* Único h1 de la página: la oferta, no el nombre (lo que busca el cliente) */}
+    <h1 id="hero-title" class="hero-title">{t('hero.title')}</h1>
+    <p class="hero-subtitle">{t('hero.subtitle')}</p>
+    {/* El CTA de WhatsApp se agrega en T13, cuando exista el número */}
+    <a class="hero-cta" href="#projects">{t('hero.ctaProjects')}</a>
+  </div>
+</section>
+
+<style>
+  .hero-inner {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .hero-greeting {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  /* Ancho en caracteres: líneas cortas se leen mejor que una línea de lado a lado */
+  .hero-title {
+    max-width: 24ch;
+    margin-block: var(--space-sm) var(--space-md);
+    font-size: var(--text-3xl);
+  }
+
+  .hero-subtitle {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: var(--space-xl);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Evita que el hover global vuelva el texto oscuro sobre fondo oscuro */
+  .hero-cta:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-accent-contrast);
+  }
+</style>

@@ -17,6 +17,11 @@ const es = {
   'nav.projects': 'Proyectos',
   'nav.about': 'Sobre mí',
   'nav.contact': 'Contacto',
+  'hero.greeting': 'Hola, soy',
+  'hero.title':
+    'Creo páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
+  'hero.subtitle': 'Estudiante de Ingeniería de Sistemas en Popayán, Colombia · Trabajo remoto',
+  'hero.ctaProjects': 'Ver proyectos',
   'meta.title': 'Edwar Trujillo | Desarrollo web para negocios',
   'meta.description':
     'Páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
@@ -34,6 +39,11 @@ const en: Record<UiKey, string> = {
   'nav.projects': 'Projects',
   'nav.about': 'About',
   'nav.contact': 'Contact',
+  'hero.greeting': "Hi, I'm",
+  'hero.title':
+    'I build websites and custom systems for businesses that want to sell more and stay organized.',
+  'hero.subtitle': 'Systems Engineering student in Popayán, Colombia · Remote work',
+  'hero.ctaProjects': 'See projects',
   'meta.title': 'Edwar Trujillo | Web development for businesses',
   'meta.description':
     'Websites and custom systems for businesses that want to sell more and stay organized.',

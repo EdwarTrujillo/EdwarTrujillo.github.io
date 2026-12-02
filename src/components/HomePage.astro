@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './sections/Header.astro';
+import Hero from './sections/Hero.astro';
 import type { Lang } from '../i18n/utils';
 
 interface Props {
@@ -13,6 +14,7 @@ const { lang } = Astro.props;
 <BaseLayout lang={lang}>
   <Header lang={lang} />
   <main id="main">
-    {/* Las secciones (Hero, Services, ...) se agregan aquí en T6–T14 */}
+    <Hero lang={lang} />
+    {/* Las demás secciones (Services, Process, ...) se agregan aquí en T7–T14 */}
   </main>
 </BaseLayout>
