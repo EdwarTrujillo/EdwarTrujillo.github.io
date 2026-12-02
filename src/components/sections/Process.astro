@@ -1,0 +1,111 @@
+---
+import type { UiKey } from '../../i18n/ui';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// El orden del arreglo es el orden de los pasos (el número lo pone CSS)
+const steps: { titleKey: UiKey; descKey: UiKey }[] = [
+  { titleKey: 'process.step1.title', descKey: 'process.step1.desc' },
+  { titleKey: 'process.step2.title', descKey: 'process.step2.desc' },
+  { titleKey: 'process.step3.title', descKey: 'process.step3.desc' },
+  { titleKey: 'process.step4.title', descKey: 'process.step4.desc' },
+];
+---
+
+<section id="process" aria-labelledby="process-title">
+  <div class="container process-inner">
+    <h2 id="process-title" class="process-title">{t('process.title')}</h2>
+    <p class="process-intro">{t('process.intro')}</p>
+    {/* role="list": Safari deja de anunciar la lista si se quitan los números */}
+    <ol class="process-steps" role="list">
+      {steps.map((step) => (
+        <li class="process-step">
+          <h3 class="step-title">{t(step.titleKey)}</h3>
+          <p>{t(step.descKey)}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="process-payment">
+      <strong>{t('process.paymentLabel')}</strong> {t('process.payment')}
+    </p>
+  </div>
+</section>
+
+<style>
+  .process-inner {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .process-title {
+    font-size: var(--text-2xl);
+  }
+
+  .process-intro {
+    max-width: 60ch;
+    margin-block: var(--space-sm) var(--space-xl);
+    color: var(--color-text-muted);
+  }
+
+  /* counter-reset crea el contador "step" en 0 */
+  .process-steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-lg);
+    counter-reset: step;
+  }
+
+  /* 2 columnas en tablet; 4 en escritorio (con 3 quedaría un paso solo abajo) */
+  @media (min-width: 48rem) {
+    .process-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .process-steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Cada paso suma 1 al contador */
+  .process-step {
+    counter-increment: step;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  /* Número en círculo. La segunda línea oculta el número a lectores de pantalla
+     (el <ol> ya lo anuncia); si el navegador no la entiende, usa la primera */
+  .process-step::before {
+    content: counter(step);
+    content: counter(step) / '';
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 700;
+  }
+
+  .step-title {
+    font-size: var(--text-xl);
+  }
+
+  /* Destacada pero amable: fondo verde claro, no parece advertencia */
+  .process-payment {
+    margin-top: var(--space-xl);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius);
+    background-color: var(--color-accent-soft);
+  }
+</style>

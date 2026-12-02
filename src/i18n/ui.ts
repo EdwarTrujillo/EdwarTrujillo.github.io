@@ -42,6 +42,22 @@ const es = {
   'services.systems.include3': 'Base de datos segura con tu información',
   'services.systems.include4': 'Reportes para tomar decisiones',
   'services.systems.ideal': 'Negocios que están creciendo y necesitan orden en sus procesos.',
+  'process.title': 'Cómo trabajo',
+  'process.intro': 'Un proceso claro, para que siempre sepas en qué va tu proyecto.',
+  'process.step1.title': 'Conversamos',
+  'process.step1.desc':
+    'Me cuentas qué necesita tu negocio y resolvemos dudas por WhatsApp o videollamada.',
+  'process.step2.title': 'Propuesta escrita',
+  'process.step2.desc':
+    'Te envío por escrito qué incluye el proyecto, el tiempo de entrega y el precio. Así los dos sabemos qué esperar.',
+  'process.step3.title': 'Avances constantes',
+  'process.step3.desc':
+    'Te muestro avances dos veces por semana para que opines y ajustemos a tiempo.',
+  'process.step4.title': 'Entrega',
+  'process.step4.desc':
+    'Recibes el enlace de tu sitio, instrucciones cortas para usarlo y todos los accesos.',
+  'process.paymentLabel': 'Forma de pago:',
+  'process.payment': '50% al iniciar y 50% al entregar.',
   'meta.title': 'Edwar Trujillo | Desarrollo web para negocios',
   'meta.description':
     'Páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
@@ -85,6 +101,22 @@ const en: Record<UiKey, string> = {
   'services.systems.include3': 'A secure database for your information',
   'services.systems.include4': 'Reports to help you make decisions',
   'services.systems.ideal': 'Growing businesses that need to organize their processes.',
+  'process.title': 'How I work',
+  'process.intro': 'A clear process, so you always know where your project stands.',
+  'process.step1.title': 'We talk',
+  'process.step1.desc':
+    'You tell me what your business needs and we answer questions over WhatsApp or a video call.',
+  'process.step2.title': 'Written proposal',
+  'process.step2.desc':
+    'I send you in writing what the project includes, the timeline and the price, so we both know what to expect.',
+  'process.step3.title': 'Regular updates',
+  'process.step3.desc':
+    'I show you progress twice a week so you can give feedback and we can adjust early.',
+  'process.step4.title': 'Delivery',
+  'process.step4.desc':
+    'You get the link to your site, short instructions on how to use it and all the access details.',
+  'process.paymentLabel': 'Payment:',
+  'process.payment': '50% upfront and 50% on delivery.',
   'meta.title': 'Edwar Trujillo | Web development for businesses',
   'meta.description':
     'Websites and custom systems for businesses that want to sell more and stay organized.',
