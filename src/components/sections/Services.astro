@@ -1,0 +1,108 @@
+---
+import type { UiKey } from '../../i18n/ui';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Misma forma para cada tarjeta: así el .map() las dibuja iguales
+interface Service {
+  titleKey: UiKey;
+  problemKey: UiKey;
+  includeKeys: UiKey[];
+  idealKey: UiKey;
+}
+
+const services: Service[] = [
+  {
+    titleKey: 'services.web.title',
+    problemKey: 'services.web.problem',
+    includeKeys: [
+      'services.web.include1',
+      'services.web.include2',
+      'services.web.include3',
+      'services.web.include4',
+    ],
+    idealKey: 'services.web.ideal',
+  },
+  {
+    titleKey: 'services.systems.title',
+    problemKey: 'services.systems.problem',
+    includeKeys: [
+      'services.systems.include1',
+      'services.systems.include2',
+      'services.systems.include3',
+      'services.systems.include4',
+    ],
+    idealKey: 'services.systems.ideal',
+  },
+];
+---
+
+<section id="services" aria-labelledby="services-title">
+  <div class="services-inner">
+    <h2 id="services-title" class="services-title">{t('services.title')}</h2>
+    {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+    <ul class="services-list" role="list">
+      {services.map((service) => (
+        <li class="service-card">
+          <h3 class="service-title">{t(service.titleKey)}</h3>
+          <p>{t(service.problemKey)}</p>
+          <p><strong>{t('services.includes')}</strong></p>
+          <ul>
+            {service.includeKeys.map((key) => <li>{t(key)}</li>)}
+          </ul>
+          <p><strong>{t('services.idealFor')}</strong> {t(service.idealKey)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services-inner {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    /* Arriba menos espacio: el Hero ya deja aire abajo y se suman */
+    padding: var(--space-xl) var(--space-md) var(--space-2xl);
+  }
+
+  .services-title {
+    margin-bottom: var(--space-xl);
+    font-size: var(--text-2xl);
+  }
+
+  /* Mobile-first: una columna; las tarjetas se apilan */
+  .services-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  /* Desde tablet: dos columnas; grid iguala la altura de ambas tarjetas */
+  @media (min-width: 48rem) {
+    .services-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* gap separa los bloques sin depender de márgenes (el reset los puso en 0) */
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+  }
+
+  .service-title {
+    font-size: var(--text-xl);
+  }
+</style>
