@@ -66,8 +66,9 @@ docs/design.md
 
 ## 6. Content collection: projects
 - Path: `src/content/projects/{es,en}/<slug>.md`; language comes from the folder.
-- Schema (validated with Zod): `title`, `summary` (1-2 lines for the card), `role`, `stack` (string[]),
-  `cover` (image), `coverAlt` (required), `repoUrl?`, `demoUrl?`, `videoUrl?`, `team` (boolean), `order` (number).
+- Schema (validated with Zod): `title`, `summary` (1-2 lines for the card), `contribution` (1-2 lines: what I
+  personally did), `role`, `stack` (string[]), `cover` (image), `coverAlt` (required), `repoUrl?`, `demoUrl?`,
+  `videoUrl?`, `team` (boolean), `order` (number).
 - Images in `src/assets/projects/` using the schema `image()` helper (Astro outputs optimized formats).
 - Check the current Astro docs for the content config API of the installed version before writing it.
 
