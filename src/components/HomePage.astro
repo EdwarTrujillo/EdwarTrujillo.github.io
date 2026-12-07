@@ -5,6 +5,7 @@ import Hero from './sections/Hero.astro';
 import Services from './sections/Services.astro';
 import Process from './sections/Process.astro';
 import Projects from './sections/Projects.astro';
+import About from './sections/About.astro';
 import type { Lang } from '../i18n/utils';
 
 interface Props {
@@ -21,6 +22,7 @@ const { lang } = Astro.props;
     <Services lang={lang} />
     <Process lang={lang} />
     <Projects lang={lang} />
-    {/* Las demás secciones (About, Contact, ...) se agregan aquí en T12–T14 */}
+    <About lang={lang} />
+    {/* Las demás secciones (Contact, Footer) se agregan aquí en T13–T14 */}
   </main>
 </BaseLayout>

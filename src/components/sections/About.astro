@@ -1,0 +1,81 @@
+---
+import type { UiKey } from '../../i18n/ui';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Nombres de tecnologías: son nombres propios, iguales en ambos idiomas
+const skillGroups: { titleKey: UiKey; skills: string[] }[] = [
+  { titleKey: 'about.group.web', skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Astro', 'Blazor'] },
+  { titleKey: 'about.group.backend', skills: ['C#', '.NET', 'EF Core', 'MySQL', 'OAuth 2.0'] },
+  { titleKey: 'about.group.data', skills: ['Python', 'pandas', 'scikit-learn', 'TensorFlow/Keras'] },
+  { titleKey: 'about.group.tools', skills: ['Git', 'GitHub', 'Bitbucket', 'Jira', 'Linux', 'Scrum'] },
+];
+---
+
+<section id="about" aria-labelledby="about-title">
+  <div class="container about-inner">
+    <h2 id="about-title" class="about-title">{t('about.title')}</h2>
+    <div class="about-bio">
+      <p>{t('about.bio1')}</p>
+      <p>{t('about.bio2')}</p>
+    </div>
+    <h3 class="skills-title">{t('about.skills')}</h3>
+    <div class="skill-groups">
+      {skillGroups.map((group) => (
+        <div>
+          <h4 class="skill-group-title">{t(group.titleKey)}</h4>
+          {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+          <ul class="tag-list" role="list">
+            {group.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-inner {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .about-title {
+    font-size: var(--text-2xl);
+  }
+
+  /* 60ch: líneas de unas 60 letras, cómodas de leer */
+  .about-bio {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 60ch;
+    margin-block: var(--space-sm) var(--space-xl);
+  }
+
+  .skills-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+  }
+
+  /* Mobile-first: una columna; desde tablet, dos */
+  .skill-groups {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .skill-groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .skill-group-title {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-sm);
+  }
+</style>

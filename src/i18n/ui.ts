@@ -69,6 +69,16 @@ const es = {
   'projects.demo': 'Ver demo',
   'projects.video': 'Ver video',
   'projects.newTab': '(se abre en una pestaña nueva)',
+  'about.title': 'Sobre mí',
+  'about.bio1':
+    'Soy estudiante de séptimo semestre de Ingeniería de Sistemas en Popayán, Colombia, y trabajo de forma remota con negocios de cualquier ciudad.',
+  'about.bio2':
+    'En la universidad he trabajado en equipos con Scrum como desarrollador, Scrum Master y Product Owner. Así aprendí a dividir el trabajo en etapas, mostrar avances seguido y escuchar lo que el cliente realmente necesita.',
+  'about.skills': 'Habilidades',
+  'about.group.web': 'Desarrollo web',
+  'about.group.backend': 'Backend y bases de datos',
+  'about.group.data': 'Datos e IA',
+  'about.group.tools': 'Herramientas',
   'meta.title': 'Edwar Trujillo | Desarrollo web para negocios',
   'meta.description':
     'Páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
@@ -139,6 +149,16 @@ const en: Record<UiKey, string> = {
   'projects.demo': 'Live demo',
   'projects.video': 'Watch video',
   'projects.newTab': '(opens in a new tab)',
+  'about.title': 'About me',
+  'about.bio1':
+    "I'm a 7th-semester Systems Engineering student in Popayán, Colombia, and I work remotely with businesses anywhere.",
+  'about.bio2':
+    "At university I've worked in Scrum teams as a developer, Scrum Master and Product Owner. That taught me to split work into stages, show progress often and listen to what the client really needs.",
+  'about.skills': 'Skills',
+  'about.group.web': 'Web development',
+  'about.group.backend': 'Backend & databases',
+  'about.group.data': 'Data & AI',
+  'about.group.tools': 'Tools',
   'meta.title': 'Edwar Trujillo | Web development for businesses',
   'meta.description':
     'Websites and custom systems for businesses that want to sell more and stay organized.',
