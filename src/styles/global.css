@@ -119,6 +119,22 @@ a:hover {
   padding-inline: var(--space-md);
 }
 
+/* Etiquetas tipo "píldora" (tecnologías, habilidades): un solo estilo para todo el sitio */
+.tag-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.tag-list li {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  font-size: var(--text-sm);
+}
+
 /* Oculta el texto a la vista pero lo deja para lectores de pantalla.
    display: none no sirve: también lo ocultaría para ellos */
 .sr-only {
