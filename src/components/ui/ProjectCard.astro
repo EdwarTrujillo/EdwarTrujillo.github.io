@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const { title, summary, contribution, role, stack, cover, coverAlt, repoUrl, demoUrl, videoUrl, team } =
+  project.data;
+const t = useTranslations(lang);
+
+// Solo quedan los enlaces que existen en la ficha; el orden aquí es el orden en pantalla
+const links = [
+  { url: repoUrl, label: t('projects.repo') },
+  { url: demoUrl, label: t('projects.demo') },
+  { url: videoUrl, label: t('projects.video') },
+].filter((link) => link.url);
+---
+
+<article class="project-card">
+  {/* Astro genera versiones WebP en varios tamaños; el navegador descarga la que necesita */}
+  <Image
+    class="project-cover"
+    src={cover}
+    alt={coverAlt}
+    widths={[400, 800, 1200]}
+    sizes="(min-width: 70rem) 35rem, (min-width: 48rem) 50vw, 100vw"
+  />
+  <div class="project-body">
+    <h3 class="project-title">{title}</h3>
+    <p>{summary}</p>
+    <p><strong>{t('projects.contribution')}</strong> {contribution}</p>
+    <p class="project-meta"><strong>{t('projects.role')}</strong> {role}</p>
+    <p class="project-meta">{team ? t('projects.team') : t('projects.solo')}</p>
+    {/* aria-label: el lector de pantalla anuncia "Tecnologías, lista" */}
+    <ul class="project-stack" role="list" aria-label={t('projects.stack')}>
+      {stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+    {links.length > 0 && (
+      <ul class="project-links" role="list">
+        {links.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label} <span class="sr-only">{t('projects.newTab')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  /* height: 100%: en la grilla, todas las tarjetas de una fila miden lo mismo */
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+  }
+
+  /* Misma proporción para todas las portadas; cover recorta lo que sobra.
+     left top: deja visible el menú lateral y los indicadores; recorta a la derecha */
+  .project-cover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: left top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+  }
+
+  .project-title {
+    font-size: var(--text-xl);
+  }
+
+  .project-meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .project-stack {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .project-stack li {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 999px;
+    background-color: var(--color-accent-soft);
+    font-size: var(--text-sm);
+  }
+
+  /* margin-top: auto empuja los enlaces al fondo de la tarjeta */
+  .project-links {
+    list-style: none;
+    padding: 0;
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .project-links a {
+    font-weight: 600;
+  }
+</style>

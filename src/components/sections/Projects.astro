@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// El idioma sale de la carpeta (id "es/..." o "en/...").
+// getCollection no garantiza el orden: se ordena con el campo order
+const projects = (await getCollection('projects', ({ id }) => id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section id="projects" aria-labelledby="projects-title">
+  <div class="container projects-inner">
+    <h2 id="projects-title" class="projects-title">{t('projects.title')}</h2>
+    <p class="projects-intro">{t('projects.intro')}</p>
+    {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+    <ul class="projects-list" role="list">
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} lang={lang} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects-inner {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .projects-title {
+    font-size: var(--text-2xl);
+  }
+
+  .projects-intro {
+    max-width: 60ch;
+    margin-block: var(--space-sm) var(--space-xl);
+    color: var(--color-text-muted);
+  }
+
+  /* Mobile-first: una columna; desde tablet, dos */
+  .projects-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .projects-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
