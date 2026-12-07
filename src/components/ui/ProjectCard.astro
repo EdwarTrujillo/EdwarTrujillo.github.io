@@ -9,8 +9,20 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
-const { title, summary, contribution, role, stack, cover, coverAlt, repoUrl, demoUrl, videoUrl, team } =
-  project.data;
+const {
+  title,
+  summary,
+  contribution,
+  role,
+  stack,
+  cover,
+  coverAlt,
+  coverPosition,
+  repoUrl,
+  demoUrl,
+  videoUrl,
+  team,
+} = project.data;
 const t = useTranslations(lang);
 
 // Solo quedan los enlaces que existen en la ficha; el orden aquí es el orden en pantalla
@@ -27,6 +39,7 @@ const links = [
     class="project-cover"
     src={cover}
     alt={coverAlt}
+    style={coverPosition && `--cover-position: ${coverPosition}`}
     widths={[400, 800, 1200]}
     sizes="(min-width: 70rem) 35rem, (min-width: 48rem) 50vw, 100vw"
   />
@@ -67,12 +80,13 @@ const links = [
   }
 
   /* Misma proporción para todas las portadas; cover recorta lo que sobra.
-     left top: deja visible el menú lateral y los indicadores; recorta a la derecha */
+     Por defecto left top (deja visible el menú lateral y los indicadores);
+     un proyecto puede cambiarlo con coverPosition, que llega como --cover-position */
   .project-cover {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: left top;
+    object-position: var(--cover-position, left top);
     border-bottom: 1px solid var(--color-border);
   }
 

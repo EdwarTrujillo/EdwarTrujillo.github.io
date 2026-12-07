@@ -16,6 +16,8 @@ const projects = defineCollection({
       cover: image(),
       // min(1): un alt vacío dejaría la imagen sin descripción para lectores de pantalla
       coverAlt: z.string().min(1),
+      // Opcional: punto de anclaje del recorte; sin valor se usa 'left top'
+      coverPosition: z.enum(['left top', 'center top']).optional(),
       repoUrl: z.url().optional(),
       demoUrl: z.url().optional(),
       videoUrl: z.url().optional(),
