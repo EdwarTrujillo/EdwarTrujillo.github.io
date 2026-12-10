@@ -1,0 +1,58 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  href: string;
+  lang: Lang;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+}
+
+const { href, lang, variant = 'primary', external = false } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{/* Es <a> y no <button>: estas acciones navegan a otro lugar */}
+<a
+  class:list={['button', `button-${variant}`]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+  {external && <span class="sr-only">{t('common.newTab')}</span>}
+</a>
+
+<style>
+  /* Mismo borde en ambas variantes: así miden lo mismo lado a lado */
+  .button {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .button-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  /* Cada variante fija su color en hover: el a:hover global lo cambiaría */
+  .button-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-accent-contrast);
+  }
+
+  .button-secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .button-secondary:hover {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-hover);
+  }
+</style>

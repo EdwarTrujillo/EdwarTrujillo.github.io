@@ -1,6 +1,7 @@
 ---
-import { site } from '../../data/site';
+import { getWhatsAppUrl, site } from '../../data/site';
 import { useTranslations, type Lang } from '../../i18n/utils';
+import Button from '../ui/Button.astro';
 
 interface Props {
   lang: Lang;
@@ -8,6 +9,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// El mensaje prellenado sale de ui.ts, así llega en el idioma de la página
+const whatsappUrl = getWhatsAppUrl(t('common.whatsappMessage'));
 ---
 
 <section id="hero" aria-labelledby="hero-title">
@@ -17,8 +20,11 @@ const t = useTranslations(lang);
     {/* Único h1 de la página: la oferta, no el nombre (lo que busca el cliente) */}
     <h1 id="hero-title" class="hero-title">{t('hero.title')}</h1>
     <p class="hero-subtitle">{t('hero.subtitle')}</p>
-    {/* El CTA de WhatsApp se agrega en T13, cuando exista el número */}
-    <a class="hero-cta" href="#projects">{t('hero.ctaProjects')}</a>
+    {/* WhatsApp primero: es la acción principal que buscamos del cliente */}
+    <div class="hero-actions">
+      <Button href={whatsappUrl} lang={lang} external>{t('hero.ctaWhatsapp')}</Button>
+      <Button href="#projects" lang={lang} variant="secondary">{t('hero.ctaProjects')}</Button>
+    </div>
   </div>
 </section>
 
@@ -45,20 +51,11 @@ const t = useTranslations(lang);
     color: var(--color-text-muted);
   }
 
-  .hero-cta {
-    display: inline-block;
+  /* flex-wrap: en celular, si los botones no caben, el segundo baja de fila */
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
     margin-top: var(--space-xl);
-    padding: var(--space-sm) var(--space-lg);
-    border-radius: var(--radius);
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  /* Evita que el hover global vuelva el texto oscuro sobre fondo oscuro */
-  .hero-cta:hover {
-    background-color: var(--color-accent-hover);
-    color: var(--color-accent-contrast);
   }
 </style>

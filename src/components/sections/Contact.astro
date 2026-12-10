@@ -1,0 +1,67 @@
+---
+import { getWhatsAppUrl, site } from '../../data/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const whatsappUrl = getWhatsAppUrl(t('common.whatsappMessage'));
+---
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="container contact-inner">
+    <h2 id="contact-title" class="contact-title">{t('contact.title')}</h2>
+    <p class="contact-intro">{t('contact.intro')}</p>
+    {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+    <ul class="contact-list" role="list">
+      {/* Un solo botón: WhatsApp es la acción principal; lo demás son alternativas */}
+      <li>
+        <Button href={whatsappUrl} lang={lang} external>{t('contact.whatsapp')}</Button>
+      </li>
+      {/* El correo se muestra escrito: si mailto no abre nada, se puede copiar */}
+      <li>
+        {t('contact.email')}{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </li>
+      <li>
+        <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">
+          {t('contact.github')}
+          <span class="sr-only">{t('common.newTab')}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact-inner {
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .contact-title {
+    font-size: var(--text-2xl);
+  }
+
+  .contact-intro {
+    max-width: 60ch;
+    margin-block: var(--space-sm) var(--space-lg);
+  }
+
+  /* justify-items: start evita que el botón se estire a todo el ancho */
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+    justify-items: start;
+  }
+
+  /* El correo es largo: en celulares angostos se corta en vez de desbordar */
+  .contact-list a {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -6,6 +6,7 @@ import Services from './sections/Services.astro';
 import Process from './sections/Process.astro';
 import Projects from './sections/Projects.astro';
 import About from './sections/About.astro';
+import Contact from './sections/Contact.astro';
 import Footer from './sections/Footer.astro';
 import type { Lang } from '../i18n/utils';
 
@@ -24,7 +25,7 @@ const { lang } = Astro.props;
     <Process lang={lang} />
     <Projects lang={lang} />
     <About lang={lang} />
-    {/* La sección Contact se agrega aquí en T13 */}
+    <Contact lang={lang} />
   </main>
   <Footer lang={lang} />
 </BaseLayout>

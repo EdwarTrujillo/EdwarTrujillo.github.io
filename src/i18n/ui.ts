@@ -12,6 +12,8 @@ export const defaultLang = 'es';
 const es = {
   // Textos compartidos por varias secciones
   'common.newTab': '(se abre en una pestaña nueva)',
+  'common.whatsappMessage':
+    'Hola Edwar, vi tu portafolio y me gustaría hablar sobre un proyecto.',
   'nav.label': 'Navegación principal',
   'nav.skip': 'Saltar al contenido',
   'nav.services': 'Servicios',
@@ -23,6 +25,7 @@ const es = {
   'hero.title':
     'Creo páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
   'hero.subtitle': 'Estudiante de Ingeniería de Sistemas en Popayán, Colombia · Trabajo remoto',
+  'hero.ctaWhatsapp': 'Escríbeme por WhatsApp',
   'hero.ctaProjects': 'Ver proyectos',
   'services.title': '¿En qué te puedo ayudar?',
   'services.includes': 'Incluye',
@@ -80,6 +83,12 @@ const es = {
   'about.group.backend': 'Backend y bases de datos',
   'about.group.data': 'Datos e IA',
   'about.group.tools': 'Herramientas',
+  'contact.title': 'Hablemos de tu proyecto',
+  'contact.intro':
+    'Cuéntame qué necesita tu negocio. La primera conversación es sin compromiso.',
+  'contact.whatsapp': 'Escríbeme por WhatsApp',
+  'contact.email': 'O escríbeme al correo:',
+  'contact.github': 'Mira mi código en GitHub',
   'footer.github': 'GitHub',
   'notFound.metaTitle': 'Página no encontrada | Edwar Trujillo',
   'notFound.title': 'Página no encontrada',
@@ -96,6 +105,8 @@ export type UiKey = keyof typeof es;
 // Record obliga a que "en" tenga exactamente las mismas claves que "es"
 const en: Record<UiKey, string> = {
   'common.newTab': '(opens in a new tab)',
+  'common.whatsappMessage':
+    "Hi Edwar, I saw your portfolio and I'd like to talk about a project.",
   'nav.label': 'Main navigation',
   'nav.skip': 'Skip to content',
   'nav.services': 'Services',
@@ -107,6 +118,7 @@ const en: Record<UiKey, string> = {
   'hero.title':
     'I build websites and custom systems for businesses that want to sell more and stay organized.',
   'hero.subtitle': 'Systems Engineering student in Popayán, Colombia · Remote work',
+  'hero.ctaWhatsapp': 'Message me on WhatsApp',
   'hero.ctaProjects': 'See projects',
   'services.title': 'How I can help',
   'services.includes': "What's included",
@@ -165,6 +177,12 @@ const en: Record<UiKey, string> = {
   'about.group.backend': 'Backend & databases',
   'about.group.data': 'Data & AI',
   'about.group.tools': 'Tools',
+  'contact.title': "Let's talk about your project",
+  'contact.intro':
+    'Tell me what your business needs. The first conversation is free, with no commitment.',
+  'contact.whatsapp': 'Message me on WhatsApp',
+  'contact.email': 'Or email me at:',
+  'contact.github': 'See my code on GitHub',
   'footer.github': 'GitHub',
   'notFound.metaTitle': 'Page not found | Edwar Trujillo',
   'notFound.title': 'Page not found',
