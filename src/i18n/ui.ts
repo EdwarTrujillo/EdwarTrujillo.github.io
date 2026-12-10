@@ -10,6 +10,8 @@ export const defaultLang = 'es';
 
 // Español es la fuente de verdad: sus claves definen el contrato
 const es = {
+  // Textos compartidos por varias secciones
+  'common.newTab': '(se abre en una pestaña nueva)',
   'nav.label': 'Navegación principal',
   'nav.skip': 'Saltar al contenido',
   'nav.services': 'Servicios',
@@ -68,7 +70,6 @@ const es = {
   'projects.repo': 'Ver código',
   'projects.demo': 'Ver demo',
   'projects.video': 'Ver video',
-  'projects.newTab': '(se abre en una pestaña nueva)',
   'about.title': 'Sobre mí',
   'about.bio1':
     'Soy estudiante de séptimo semestre de Ingeniería de Sistemas en Popayán, Colombia, y trabajo de forma remota con negocios de cualquier ciudad.',
@@ -79,6 +80,11 @@ const es = {
   'about.group.backend': 'Backend y bases de datos',
   'about.group.data': 'Datos e IA',
   'about.group.tools': 'Herramientas',
+  'footer.github': 'GitHub',
+  'notFound.metaTitle': 'Página no encontrada | Edwar Trujillo',
+  'notFound.title': 'Página no encontrada',
+  'notFound.message': 'La página que buscas no existe o cambió de dirección.',
+  'notFound.home': 'Ir al inicio',
   'meta.title': 'Edwar Trujillo | Desarrollo web para negocios',
   'meta.description':
     'Páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
@@ -89,6 +95,7 @@ export type UiKey = keyof typeof es;
 
 // Record obliga a que "en" tenga exactamente las mismas claves que "es"
 const en: Record<UiKey, string> = {
+  'common.newTab': '(opens in a new tab)',
   'nav.label': 'Main navigation',
   'nav.skip': 'Skip to content',
   'nav.services': 'Services',
@@ -148,7 +155,6 @@ const en: Record<UiKey, string> = {
   'projects.repo': 'View code',
   'projects.demo': 'Live demo',
   'projects.video': 'Watch video',
-  'projects.newTab': '(opens in a new tab)',
   'about.title': 'About me',
   'about.bio1':
     "I'm a 7th-semester Systems Engineering student in Popayán, Colombia, and I work remotely with businesses anywhere.",
@@ -159,6 +165,11 @@ const en: Record<UiKey, string> = {
   'about.group.backend': 'Backend & databases',
   'about.group.data': 'Data & AI',
   'about.group.tools': 'Tools',
+  'footer.github': 'GitHub',
+  'notFound.metaTitle': 'Page not found | Edwar Trujillo',
+  'notFound.title': 'Page not found',
+  'notFound.message': "The page you're looking for doesn't exist or has moved.",
+  'notFound.home': 'Go to the home page',
   'meta.title': 'Edwar Trujillo | Web development for businesses',
   'meta.description':
     'Websites and custom systems for businesses that want to sell more and stay organized.',

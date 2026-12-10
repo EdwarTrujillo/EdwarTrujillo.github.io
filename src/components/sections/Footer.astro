@@ -1,0 +1,62 @@
+---
+import { site } from '../../data/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import LanguagePicker from '../ui/LanguagePicker.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Se calcula al compilar: el año se actualiza cada vez que se publica el sitio
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {site.name}</p>
+    {/* role="list": Safari deja de anunciar la lista si se quitan las viñetas */}
+    <ul class="footer-links" role="list">
+      <li>
+        <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">
+          {t('footer.github')} <span class="sr-only">{t('common.newTab')}</span>
+        </a>
+      </li>
+      <li><LanguagePicker lang={lang} /></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Mobile-first: en celular se apila; si cabe, copyright a la izquierda y enlaces a la derecha */
+  .footer-inner {
+    padding-block: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  /* Área de toque cómoda (WCAG 2.5.8); :global alcanza el enlace del LanguagePicker */
+  .footer-links :global(a) {
+    display: inline-block;
+    padding-block: var(--space-xs);
+  }
+</style>

@@ -8,12 +8,16 @@ import '../styles/global.css';
 
 interface Props {
   lang: Lang;
+  // Opcionales: hoy solo los usa la página 404
+  title?: string;
+  noindex?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, noindex = false } = Astro.props;
 const t = useTranslations(lang);
 
-const title = t('meta.title');
+// Si la página no trae título propio, se usa el del sitio
+const title = Astro.props.title ?? t('meta.title');
 const description = t('meta.description');
 const canonicalUrl = getAbsoluteLocaleUrl(lang);
 
@@ -32,26 +36,32 @@ const ogLocales: Record<Lang, string> = { es: 'es_CO', en: 'en_US' };
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {/* noindex: Google no muestra esta página en sus resultados (p. ej. la 404) */}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
-    {/* Evita contenido duplicado: cada idioma tiene su URL oficial */}
-    <link rel="canonical" href={canonicalUrl} />
-    {langs.map((l) => (
-      <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang)} />
+    {!noindex && (
+      <>
+        {/* Evita contenido duplicado: cada idioma tiene su URL oficial */}
+        <link rel="canonical" href={canonicalUrl} />
+        {langs.map((l) => (
+          <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang)} />
 
-    {/* Open Graph: vista previa al compartir el link (imagen en T15) */}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={ogLocales[lang]} />
-    {otherLangs.map((l) => (
-      <meta property="og:locale:alternate" content={ogLocales[l]} />
-    ))}
+        {/* Open Graph: vista previa al compartir el link (imagen en T15) */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:locale" content={ogLocales[lang]} />
+        {otherLangs.map((l) => (
+          <meta property="og:locale:alternate" content={ogLocales[l]} />
+        ))}
+      </>
+    )}
   </head>
   <body>
     <slot />
