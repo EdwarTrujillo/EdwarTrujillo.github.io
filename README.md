@@ -1,43 +1,83 @@
-# Astro Starter Kit: Minimal
+# Edwar Trujillo — Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Bilingual (Spanish / English) portfolio for my freelance web development work:
+websites and landing pages for small businesses, and custom web systems.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Features
 
-## 🚀 Project Structure
+- Spanish at `/` (default) and English at `/en/`, linked with `hreflang` alternates.
+- Fully static, zero client-side JavaScript.
+- Accessible: semantic HTML, WCAG AA contrast, visible focus, skip link, alt texts.
+- Lighthouse 100 in Performance, Accessibility, Best Practices and SEO
+  (mobile, local production build, December 2026).
+- SEO: per-language Open Graph images, sitemap and `robots.txt`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Tech stack
+
+| Tool | Why |
+|---|---|
+| [Astro](https://astro.build) 7 | Outputs static HTML; built-in i18n routing and image optimization |
+| TypeScript | Translations are typed: the build fails if a language misses a key |
+| Plain CSS | Custom properties + component-scoped styles; no framework needed |
+| `@astrojs/sitemap` | Generates the sitemap with language alternates |
+| `sharp` (dev only) | Renders the icons and Open Graph images in `scripts/` |
+
+## Getting started
+
+Requires Node.js `>=22.23.4` (see `engines` in `package.json`).
+
+| Command | Action |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run build` | Type-check (`astro check`), then build the site to `./dist/` |
+| `npm run preview` | Serve `./dist/` locally to test the production build |
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  components/   page sections and UI components
+  content/      projects, one Markdown file per language
+  i18n/         translations (ui.ts) and helpers
+  data/site.ts  contact data and social links
+public/         favicon, icons and Open Graph images (served as-is)
+scripts/        asset generators (run manually, see below)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Full structure, i18n rules and design decisions: [`docs/design.md`](docs/design.md).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Editing content
 
-Any static assets, like images, can be placed in the `public/` directory.
+| What | Where |
+|---|---|
+| Any visible text | `src/i18n/ui.ts`, always in both `es` and `en` |
+| Projects | `src/content/projects/es/` and `src/content/projects/en/` (same file name) |
+| WhatsApp, email, links | `src/data/site.ts` |
 
-## 🧞 Commands
+## Asset scripts
 
-All commands are run from the root of the project, from a terminal:
+The build does not generate these images: run the scripts from the project
+root and commit the files they write to `public/`. Output is deterministic,
+so rerunning without changes produces no diff.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+### `node scripts/generate-icons.mjs`
 
-## 👀 Want to learn more?
+Writes `apple-touch-icon.png` (180×180) and `favicon.ico` (32×32) from `public/favicon.svg`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Rerun when `public/favicon.svg` changes.
+
+### `node scripts/generate-og-images.mjs`
+
+Writes one 1200×630 Open Graph image per language: `og-es.png`, `og-en.png`.
+
+Rerun when:
+- `meta.title` changes in `src/i18n/ui.ts` (it must keep the `Name | Role` format),
+- `site` changes in `astro.config.mjs` (e.g. a custom domain),
+- `public/favicon.svg` changes,
+- a language is added to `ui.ts`.
+
+## License
+
+All rights reserved. The source is public for reference only; the code and
+content (texts, photo, screenshots) may not be reused without permission.
