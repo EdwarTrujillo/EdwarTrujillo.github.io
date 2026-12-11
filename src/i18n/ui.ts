@@ -97,6 +97,8 @@ const es = {
   'meta.title': 'Edwar Trujillo | Desarrollo web para negocios',
   'meta.description':
     'Páginas web y sistemas a la medida para negocios que quieren vender más y organizarse mejor.',
+  'meta.ogImageAlt':
+    'Tarjeta de presentación de Edwar Trujillo: desarrollo web para negocios',
 } as const;
 
 // Lista de claves válidas, derivada automáticamente de "es"
@@ -191,6 +193,7 @@ const en: Record<UiKey, string> = {
   'meta.title': 'Edwar Trujillo | Web development for businesses',
   'meta.description':
     'Websites and custom systems for businesses that want to sell more and stay organized.',
+  'meta.ogImageAlt': "Edwar Trujillo's business card: web development for businesses",
 };
 
 export const ui = { es, en } as const;

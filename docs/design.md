@@ -50,9 +50,11 @@ src/
   data/site.ts              # name, WhatsApp, email, social links
   i18n/ui.ts, utils.ts
   layouts/BaseLayout.astro  # <html lang>, meta, hreflang, Open Graph
-  pages/index.astro, en/index.astro, 404.astro
+  pages/index.astro, en/index.astro, 404.astro, robots.txt.ts
   styles/global.css
   content.config.ts
+public/                     # favicon.svg/.ico, apple-touch-icon.png, og-{es,en}.png (copied as-is)
+scripts/                    # generate-icons.mjs, generate-og-images.mjs (run manually with node)
 docs/design.md
 ```
 
