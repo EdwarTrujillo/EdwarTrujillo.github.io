@@ -2,6 +2,7 @@
 export const site = {
   name: 'Edwar Trujillo',
   githubUrl: 'https://github.com/EdwarTrujillo',
+  linkedinUrl: 'https://www.linkedin.com/in/edwartrujillo',
   // Formato internacional solo con dígitos: wa.me no acepta "+" ni espacios
   whatsappNumber: '573135207632',
   email: 'trujilloortizedwarfernando@gmail.com',
