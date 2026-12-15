@@ -1,5 +1,7 @@
 # Edwar Trujillo — Portfolio
 
+**Live site:** https://edwartrujillo.github.io ([English](https://edwartrujillo.github.io/en/))
+
 Bilingual (Spanish / English) portfolio for my freelance web development work:
 websites and landing pages for small businesses, and custom web systems.
 
@@ -76,6 +78,20 @@ Rerun when:
 - `site` changes in `astro.config.mjs` (e.g. a custom domain),
 - `public/favicon.svg` changes,
 - a language is added to `ui.ts`.
+
+## Deployment
+
+Every push to `main` deploys the site to GitHub Pages through
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which uses
+the official [`withastro/action`](https://github.com/withastro/action).
+
+1. **Build:** installs dependencies with `npm ci` (Node 24) and runs
+   `npm run build`. If `astro check` fails, nothing is deployed.
+2. **Deploy:** publishes `dist/` with `actions/deploy-pages`.
+
+To redeploy without a new commit, run the workflow manually from the
+**Actions** tab (*Run workflow*). In the repository settings, Pages must
+use **GitHub Actions** as its source.
 
 ## License
 
