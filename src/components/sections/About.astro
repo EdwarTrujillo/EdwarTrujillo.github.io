@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import profilePhoto from '../../assets/profile.jpg';
 import type { UiKey } from '../../i18n/ui';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
@@ -21,9 +23,19 @@ const skillGroups: { titleKey: UiKey; skills: string[] }[] = [
 <section id="about" aria-labelledby="about-title">
   <div class="container about-inner">
     <h2 id="about-title" class="about-title">{t('about.title')}</h2>
-    <div class="about-bio">
-      <p>{t('about.bio1')}</p>
-      <p>{t('about.bio2')}</p>
+    <div class="about-intro">
+      {/* sizes debe coincidir con el ancho en CSS: 12rem en celular, 14rem desde tablet */}
+      <Image
+        class="about-photo"
+        src={profilePhoto}
+        alt={t('about.photoAlt')}
+        widths={[224, 448]}
+        sizes="(min-width: 48rem) 14rem, 12rem"
+      />
+      <div class="about-bio">
+        <p>{t('about.bio1')}</p>
+        <p>{t('about.bio2')}</p>
+      </div>
     </div>
     <h3 class="skills-title">{t('about.skills')}</h3>
     <div class="skill-groups">
@@ -49,12 +61,38 @@ const skillGroups: { titleKey: UiKey; skills: string[] }[] = [
     font-size: var(--text-2xl);
   }
 
+  /* Mobile-first: foto arriba y texto debajo; desde tablet, dos columnas */
+  .about-intro {
+    display: grid;
+    gap: var(--space-lg);
+    margin-block: var(--space-sm) var(--space-xl);
+  }
+
+  /* aspect-ratio + cover: círculo perfecto aunque la imagen no fuera cuadrada */
+  .about-photo {
+    width: 12rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  @media (min-width: 48rem) {
+    .about-intro {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .about-photo {
+      width: 14rem;
+    }
+  }
+
   /* 60ch: líneas de unas 60 letras, cómodas de leer */
   .about-bio {
     display: grid;
     gap: var(--space-sm);
     max-width: 60ch;
-    margin-block: var(--space-sm) var(--space-xl);
   }
 
   .skills-title {

@@ -78,6 +78,7 @@ const es = {
     'Soy estudiante de séptimo semestre de Ingeniería de Sistemas en Popayán, Colombia, y trabajo de forma remota con negocios de cualquier ciudad.',
   'about.bio2':
     'En la universidad he trabajado en equipos con Scrum como desarrollador, Scrum Master y Product Owner. Así aprendí a dividir el trabajo en etapas, mostrar avances seguido y escuchar lo que el cliente realmente necesita.',
+  'about.photoAlt': 'Edwar Trujillo sonriendo, con camisa tipo polo blanca.',
   'about.skills': 'Habilidades',
   'about.group.web': 'Desarrollo web',
   'about.group.backend': 'Backend y bases de datos',
@@ -174,6 +175,7 @@ const en: Record<UiKey, string> = {
     "I'm a 7th-semester Systems Engineering student in Popayán, Colombia, and I work remotely with businesses anywhere.",
   'about.bio2':
     "At university I've worked in Scrum teams as a developer, Scrum Master and Product Owner. That taught me to split work into stages, show progress often and listen to what the client really needs.",
+  'about.photoAlt': 'Edwar Trujillo smiling, wearing a white polo shirt.',
   'about.skills': 'Skills',
   'about.group.web': 'Web development',
   'about.group.backend': 'Backend & databases',
